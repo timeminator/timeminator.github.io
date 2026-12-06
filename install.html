@@ -1245,6 +1245,7 @@
       })();
     </script>
     <!-- End Matomo Code -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
   <header>
@@ -1483,10 +1484,9 @@
 
         <h3 style="text-align:center;margin-top:40px;margin-bottom:8px">Get a License Key</h3>
         <p style="text-align:center;max-width:600px;margin:0 auto;color:rgba(255,255,255,0.8)">Tell us a bit about your setup and we'll get back to you with payment details and your license key.</p>
-        <form class="quote-form" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="7d0523a0-a1b5-4671-9625-c5a837279cf3">
-          <input type="hidden" name="subject" value="Timeminator Pro – License Request">
-          <input type="hidden" name="from_name" value="Timeminator Landing Page">
+        <form class="quote-form" action="https://license.felixschaller.com/inquiry.php" method="POST">
+          <input type="hidden" name="kind" value="license">
+          <input type="hidden" name="source" value="timeminator.com/install.html">
           <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
           <div>
             <label for="q-name">Name</label>
@@ -1514,11 +1514,12 @@
             <label for="q-msg">Message</label>
             <textarea id="q-msg" name="message" placeholder="Hosting setup, timeline, anything else we should know…"></textarea>
           </div>
+          <div class="full"><div class="cf-turnstile" data-sitekey="0x4AAAAAADzwpQ8fRMPY3Zh-" data-theme="dark"></div></div>
           <div class="full form-status" id="q-status" role="status" aria-live="polite"></div>
           <div class="full">
             <button type="submit" class="cta-quote">Request License Key</button>
           </div>
-          <p class="full form-note">By submitting, your details are sent via Web3Forms to deliver this email to us. See our <a href="datenschutz.html" style="color:inherit;text-decoration:underline">privacy policy</a> for how your data is processed.</p>
+          <p class="full form-note">By submitting, your details are sent to our own server (protected by Cloudflare Turnstile) and forwarded to us by email. See our <a href="datenschutz.html" style="color:inherit;text-decoration:underline">privacy policy</a> for how your data is processed.</p>
         </form>
       </div>
     </section>
@@ -1693,7 +1694,7 @@
         btn.disabled = true;
         btn.textContent = 'Sending…';
         status.className = 'full form-status';
-        fetch('https://api.web3forms.com/submit', {
+        fetch('https://license.felixschaller.com/inquiry.php', {
           method: 'POST',
           headers: { 'Accept': 'application/json' },
           body: new FormData(form)
@@ -1704,11 +1705,13 @@
             status.textContent = 'Thanks — your request has been sent. We’ll get back to you shortly.';
             status.className = 'full form-status ok';
             form.reset();
+            if (window.turnstile) { turnstile.reset(); }
             if (window._paq) { _paq.push(['trackEvent', 'Lead', 'Get Quote abgeschickt']); }
           })
           .catch(function () {
             status.textContent = 'Something went wrong. Please email info@timeminator.com directly.';
             status.className = 'full form-status err';
+            if (window.turnstile) { turnstile.reset(); }
           })
           .finally(function () {
             btn.disabled = false;
