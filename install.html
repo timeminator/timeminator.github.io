@@ -313,6 +313,25 @@
       background: #34d399; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22);
     }
 
+    /* Supported-languages strip (dark intro section) */
+    .lang-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 8px; margin: 22px auto 0; max-width: 640px;
+    }
+    .lang-strip-label {
+      font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, 0.62); margin-right: 2px;
+    }
+    .lang-chip {
+      display: inline-flex; align-items: center;
+      font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); color: #bae6fd;
+    }
+    .lang-chip .flag { margin-right: 6px; font-size: 14px; line-height: 1; }
+    .lang-chip-soon {
+      background: transparent; border-style: dashed;
+      border-color: rgba(148, 163, 184, 0.4); color: rgba(226, 232, 240, 0.6); font-weight: 500;
+    }
+
     /* Featured Docker quick-start card (download section) */
     .docker-card {
       margin: 0 0 24px; padding: 30px 32px; border-radius: 12px;
@@ -1288,6 +1307,14 @@
         <span class="release-pill"><span class="dot"></span>Community Edition v1.0 &mdash; now available</span>
         <h2 style="margin-bottom:16px">Download &amp; Install Timeminator</h2>
         <p style="max-width:640px;margin:0 auto;color:rgba(255,255,255,0.8)">Everything you need to self-host Timeminator: system requirements, the latest release, and a step-by-step setup guide.</p>
+        <div class="lang-strip" aria-label="Available languages">
+          <span class="lang-strip-label">Available in</span>
+          <span class="lang-chip"><span class="flag" aria-hidden="true">🇬🇧</span>English</span>
+          <span class="lang-chip"><span class="flag" aria-hidden="true">🇩🇪</span>Deutsch</span>
+          <span class="lang-chip"><span class="flag" aria-hidden="true">🇵🇱</span>Polski</span>
+          <span class="lang-chip"><span class="flag" aria-hidden="true">🇷🇺</span>Русский</span>
+          <span class="lang-chip lang-chip-soon"><span class="flag" aria-hidden="true">🌐</span>more coming soon</span>
+        </div>
       </div>
     </section>
 
